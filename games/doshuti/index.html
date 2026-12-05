@@ -167,6 +167,63 @@
                 font-size: 44px;
             }
         }
+
+        .round-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        #round-timer {
+            color: var(--orange);
+            font-size: 30px;
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .timer-track {
+            height: 6px;
+            margin-bottom: 25px;
+            background: var(--surface-light);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        #timer-progress {
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-orange);
+            transition: width 0.3s linear;
+        }
+        
+        .question-block {
+            margin-bottom: 22px;
+            padding: 20px;
+            background: var(--surface-light);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+        }
+        
+        .question-block h3 {
+            font-size: 21px;
+            line-height: 1.4;
+            margin: 12px 0 18px;
+        }
+        
+        .answer-input {
+            resize: vertical;
+            min-height: 110px;
+            margin-bottom: 0;
+        }
+        
+        .answer-input:disabled {
+            opacity: 0.65;
+        }
+        
+        #round-message {
+            margin-top: 20px;
+        }
+        
     </style>
 </head>
 
@@ -290,6 +347,65 @@
                class="waiting-message">
             </p>
 
+        </section>
+
+<!-- Написание ответов -->
+
+<section class="panel" id="round-panel" hidden>
+
+    <div class="round-header">
+        <span class="eyebrow" id="round-number">
+            РАУНД 1
+        </span>
+
+        <strong id="round-timer">01:30</strong>
+    </div>
+
+    <div class="timer-track">
+        <div id="timer-progress"></div>
+    </div>
+
+    <div class="question-block">
+
+        <span class="eyebrow">ЗАДАНИЕ 01 / 02</span>
+
+        <h3 id="prompt-one"></h3>
+
+        <textarea
+            id="answer-one"
+            class="game-input answer-input"
+            maxlength="240"
+            placeholder="Твой гениальный ответ..."
+            rows="4"></textarea>
+
+            </div>
+        
+            <div class="question-block">
+        
+                <span class="eyebrow">ЗАДАНИЕ 02 / 02</span>
+        
+                <h3 id="prompt-two"></h3>
+        
+                <textarea
+                    id="answer-two"
+                    class="game-input answer-input"
+                    maxlength="240"
+                    placeholder="Давай, удиви нас..."
+                    rows="4"></textarea>
+        
+            </div>
+        
+            <button
+                id="submit-answers"
+                class="btn btn-orange btn-full"
+                type="button" disabled>
+                Отправить ответы
+            </button>
+        
+            <p id="round-message"
+               class="waiting-message"
+               role="status"></p>
+        
         </section>
 
         <p id="status"
