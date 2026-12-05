@@ -277,10 +277,94 @@ function openLobby(code) {
 // ОТОБРАЖЕНИЕ ИГРОКОВ
 // ==================================
 
+
 function renderPlayers(room) {
+
+    latestRoom = room;
+
+    // Если организатор запустил игру,
+    // открываем раунд на всех устройствах.
+
+    if (room.status === "writing") {
+
+        renderRound(
+            currentRoom,
+            room,
+            currentUser.uid
+        );
+
+        showStatus("Игра началась.");
+
+        return;
+    }
+
+    hideRound();
+
+    lobbyPanel.hidden = false;
+
     const players = Object.entries(
         room.players || {}
     );
+
+    players.sort((a, b) => {
+        return a[1].joinedAt - b[1].joinedAt;
+    });
+
+    playerList.replaceChildren();
+    playerCount.textContent = players.length;
+
+    players.forEach(([uid, player]) => {
+
+        const item = document.createElement("li");
+
+        let name = player.name;
+
+        if (uid === room.hostId) {
+            name += " — Организатор";
+        }
+
+        if (uid === currentUser.uid) {
+            name += " (ты)";
+        }
+
+        item.textContent = name;
+
+        playerList.appendChild(item);
+    });
+
+        const isHost =
+            currentUser.uid === room.hostId;
+    
+        startButton.hidden = !isHost;
+    
+        startButton.disabled =
+            !isHost ||
+            players.length < 3 ||
+            players.length > 8;
+    
+        if (players.length < 3) {
+    
+            waitingMessage.textContent =
+                `Ожидаем игроков. Нужно ещё ${3 - players.length}.`;
+    
+        } else if (players.length > 8) {
+    
+            waitingMessage.textContent =
+                "Максимальное количество игроков — 8.";
+    
+        } else if (isHost) {
+    
+            waitingMessage.textContent =
+                "Всё готово. Можно начинать игру!";
+    
+        } else {
+    
+            waitingMessage.textContent =
+                "Ожидаем, когда организатор начнёт игру.";
+        }
+    
+        showStatus("Комната подключена.");
+    }
 
     players.sort((a, b) => {
         return a[1].joinedAt - b[1].joinedAt;
