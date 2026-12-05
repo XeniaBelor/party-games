@@ -43,6 +43,7 @@ const status = document.getElementById("status");
 let currentUser = null;
 let currentRoom = null;
 let unsubscribe = null;
+let latestRoom = null;
 
 
 // ==================================
