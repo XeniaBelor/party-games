@@ -84,7 +84,9 @@ function generateRoomCode() {
 // ==================================
 
 async function initialize() {
+
     try {
+
         currentUser = await loginAnonymously();
 
         const params = new URLSearchParams(
@@ -94,9 +96,44 @@ async function initialize() {
         const inviteCode = params.get("room");
 
         if (inviteCode) {
-            codeInput.value = inviteCode
+
+            const code = inviteCode
                 .toUpperCase()
                 .slice(0, 8);
+
+            codeInput.value = code;
+
+            // Если игрок уже находится в комнате,
+            // восстанавливаем её после перезагрузки.
+
+            if (/^[A-Z2-9]{8}$/.test(code)) {
+
+                try {
+
+                    const snapshot = await get(
+                        ref(db, `rooms/${code}`)
+                    );
+
+                    const room = snapshot.val();
+
+                    if (room?.players?.[currentUser.uid]) {
+
+                        openLobby(code);
+
+                        return;
+                    }
+
+                } catch (error) {
+
+                    // Новый участник ещё не имеет
+                    // доступа к данным комнаты.
+                    // Он должен сначала присоединиться.
+
+                    console.debug(
+                        "Ожидаем подключения игрока."
+                    );
+                }
+            }
         }
 
         setBusy(false);
@@ -104,6 +141,7 @@ async function initialize() {
         showStatus("Подключено к серверу.");
 
     } catch (error) {
+
         console.error(error);
 
         showStatus(
@@ -113,7 +151,6 @@ async function initialize() {
         );
     }
 }
-
 
 // ==================================
 // СОЗДАНИЕ КОМНАТЫ
@@ -441,5 +478,50 @@ async function copyInvite() {
 createButton.addEventListener("click", createRoom);
 joinButton.addEventListener("click", joinRoom);
 copyButton.addEventListener("click", copyInvite);
+
+
+startButton.addEventListener("click", async () => {
+
+    if (!currentRoom || !latestRoom || !currentUser) {
+        return;
+    }
+
+    if (latestRoom.status !== "lobby") {
+        return;
+    }
+
+    startButton.disabled = true;
+
+    showStatus("Подготавливаем задания...");
+
+    try {
+
+        await startRound(
+            currentRoom,
+            latestRoom,
+            currentUser.uid
+        );
+
+    } catch (error) {
+
+        console.error(error);
+
+        const count = Object.keys(
+            latestRoom.players || {}
+        ).length;
+
+        startButton.disabled =
+            latestRoom.status !== "lobby" ||
+            currentUser.uid !== latestRoom.hostId ||
+            count < 3 ||
+            count > 8;
+
+        showStatus(
+            "Не удалось начать игру: " +
+            (error.code || error.message),
+            true
+        );
+    }
+});
 
 initialize();
