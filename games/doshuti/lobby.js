@@ -1,4 +1,10 @@
 import {
+    startRound,
+    renderRound,
+    hideRound
+} from "./round.js";
+
+import {
     db,
     loginAnonymously
 } from "../../js/firebase-config.js";
