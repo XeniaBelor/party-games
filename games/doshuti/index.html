@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Дошути — СВОИ.</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+
+        .game-page {
+            max-width: 540px;
+            margin: 55px auto;
+            padding: 20px;
+        }
+
+        .game-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .game-heading h1 {
+            font-size: 58px;
+            margin: 12px 0;
+        }
+
+        .game-heading p {
+            color: var(--muted);
+        }
+
+        .panel {
+            padding: 28px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+        }
+
+        .panel h2 {
+            margin-bottom: 24px;
+        }
+
+        .field-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .game-input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 18px;
+
+            background: var(--bg);
+            color: var(--text);
+
+            border: 1px solid var(--border);
+            border-radius: 12px;
+
+            font: inherit;
+        }
+
+        .game-input:focus {
+            outline: 2px solid var(--purple);
+        }
+
+        #room-code {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .separator {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 24px 0;
+            color: var(--muted);
+        }
+
+        .separator::before,
+        .separator::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .room-number {
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 15px;
+
+            background: var(--bg);
+            border-radius: 16px;
+        }
+
+        .room-number span {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .room-number strong {
+            display: block;
+            font-size: clamp(26px, 7vw, 42px);
+            letter-spacing: 4px;
+            color: var(--purple-light);
+        }
+
+        .players-heading {
+            margin-top: 28px;
+            margin-bottom: 15px;
+        }
+
+        .player-list {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .player-list li {
+            padding: 13px 15px;
+            margin-bottom: 8px;
+
+            background: var(--surface-light);
+            border-radius: 12px;
+
+            overflow-wrap: anywhere;
+        }
+
+        .status-message {
+            text-align: center;
+            color: var(--muted);
+            margin-top: 20px;
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .waiting-message {
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        .back-link {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        @media (max-width: 500px) {
+            .game-page {
+                margin: 25px auto;
+                padding: 16px;
+            }
+
+            .panel {
+                padding: 20px;
+            }
+
+            .game-heading h1 {
+                font-size: 44px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+
+            <a href="../../index.html" class="back-link">
+                ← Все игры
+            </a>
+
+            <a href="../../index.html" class="logo">
+                СВОИ<span>.</span>
+            </a>
+
+        </div>
+    </header>
+
+    <main class="game-page">
+
+        <section class="game-heading">
+
+            <span class="eyebrow">
+                ИГРА ДЛЯ КОМПАНИИ
+            </span>
+
+            <h1>Дошути!</h1>
+
+            <p>
+                Твоё чувство юмора против остальных.
+            </p>
+
+        </section>
+
+        <!-- Создание и подключение к комнате -->
+
+        <section class="panel" id="entry-panel">
+
+            <h2>Начать игру</h2>
+
+            <label class="field-label" for="nickname">
+                Твой никнейм
+            </label>
+
+            <input
+                id="nickname"
+                class="game-input"
+                type="text"
+                maxlength="24"
+                placeholder="Введи своё имя"
+                autocomplete="nickname">
+
+            <button
+                id="create-room"
+                class="btn btn-orange btn-full"
+                type="button"
+                disabled>
+                Создать комнату
+            </button>
+
+            <div class="separator">или</div>
+
+            <label class="field-label" for="room-code">
+                Код комнаты
+            </label>
+
+            <input
+                id="room-code"
+                class="game-input"
+                type="text"
+                maxlength="8"
+                placeholder="XXXXXXXX"
+                autocomplete="off"
+                autocapitalize="characters">
+
+            <button
+                id="join-room"
+                class="btn btn-purple btn-full"
+                type="button"
+                disabled>
+                Присоединиться
+            </button>
+
+        </section>
+
+        <!-- Игровое лобби -->
+
+        <section class="panel" id="lobby-panel" hidden>
+
+            <h2>Игровая комната</h2>
+
+            <div class="room-number">
+                <span>КОД КОМНАТЫ</span>
+                <strong id="display-code"></strong>
+            </div>
+
+            <button
+                id="copy-invite"
+                class="btn btn-outline btn-full"
+                type="button">
+                Скопировать приглашение
+            </button>
+
+            <h3 class="players-heading">
+                Игроки (<span id="player-count">0</span>)
+            </h3>
+
+            <ul id="player-list" class="player-list"></ul>
+
+            <button
+                id="start-game"
+                class="btn btn-orange btn-full"
+                type="button"
+                disabled
+                hidden>
+                Начать игру
+            </button>
+
+            <p id="waiting-message"
+               class="waiting-message">
+            </p>
+
+        </section>
+
+        <p id="status"
+           class="status-message"
+           role="status">
+            Подключение к серверу...
+        </p>
+
+    </main>
+
+    <script type="module" src="./lobby.js"></script>
+
+</body>
+</html>
