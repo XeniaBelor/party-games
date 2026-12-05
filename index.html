@@ -1,0 +1,793 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#0e0d12">
+
+    <title>СВОИ. — Игры для друзей</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- SVG-иллюстрации: временный набор объектов -->
+
+    <svg class="svg-library" xmlns="http://www.w3.org/2000/svg"
+         aria-hidden="true">
+
+        <defs>
+
+            <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#dfbcff"/>
+                <stop offset=".35" stop-color="#a55aff"/>
+                <stop offset=".7" stop-color="#7130e8"/>
+                <stop offset="1" stop-color="#351080"/>
+            </linearGradient>
+
+            <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffd09a"/>
+                <stop offset=".4" stop-color="#ff9952"/>
+                <stop offset=".75" stop-color="#ff6834"/>
+                <stop offset="1" stop-color="#c72d28"/>
+            </linearGradient>
+
+            <linearGradient id="metal" x1="0" y1="0" x2=".7" y2="1">
+                <stop offset="0" stop-color="#ffffff"/>
+                <stop offset=".4" stop-color="#ded0fc"/>
+                <stop offset=".7" stop-color="#a590ca"/>
+                <stop offset="1" stop-color="#67518e"/>
+            </linearGradient>
+
+            <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#453968"/>
+                <stop offset=".45" stop-color="#151020"/>
+                <stop offset="1" stop-color="#08070e"/>
+            </linearGradient>
+
+            <filter id="object-shadow"
+                    x="-50%" y="-50%" width="200%" height="200%">
+                <feDropShadow dx="0" dy="12" stdDeviation="9"
+                              flood-color="#080410"
+                              flood-opacity=".5"/>
+            </filter>
+
+            <filter id="eye-glow">
+                <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+            </filter>
+
+        </defs>
+
+        <!-- Робот -->
+
+        <symbol id="art-robot" viewBox="0 0 240 240">
+
+            <g filter="url(#object-shadow)">
+
+                <path d="M120 43 L135 19"
+                      stroke="url(#metal)" stroke-width="9"
+                      stroke-linecap="round"/>
+
+                <circle cx="139" cy="17" r="13"
+                        fill="url(#orange)"/>
+
+                <ellipse cx="120" cy="211" rx="56" ry="19"
+                         fill="url(#purple)"/>
+
+                <rect x="14" y="92" width="38" height="70" rx="19"
+                      fill="url(#orange)"/>
+
+                <rect x="188" y="92" width="38" height="70" rx="19"
+                      fill="url(#orange)"/>
+
+                <rect x="29" y="47" width="182" height="151" rx="58"
+                      fill="url(#metal)"/>
+
+                <rect x="43" y="62" width="154" height="115" rx="43"
+                      fill="url(#glass)"
+                      stroke="#a894d3" stroke-width="3"/>
+
+                <path d="M75 122 Q88 98 101 122"
+                      fill="none" stroke="#d0a6ff"
+                      stroke-width="9" stroke-linecap="round"
+                      filter="url(#eye-glow)"/>
+
+                <path d="M139 122 Q152 98 165 122"
+                      fill="none" stroke="#d0a6ff"
+                      stroke-width="9" stroke-linecap="round"
+                      filter="url(#eye-glow)"/>
+
+                <path d="M58 67 Q90 47 140 58"
+                      fill="none" stroke="#ffffff"
+                      stroke-opacity=".6" stroke-width="5"
+                      stroke-linecap="round"/>
+
+            </g>
+        </symbol>
+
+        <!-- Речевые пузырьки -->
+
+        <symbol id="art-chat" viewBox="0 0 240 220">
+
+            <g transform="rotate(-12 90 85)"
+               filter="url(#object-shadow)">
+
+                <path d="M22 30 Q22 10 47 10 H143
+                         Q170 10 170 37 V92 Q170 116 144 116
+                         H78 L46 145 L52 115
+                         Q22 115 22 88 Z"
+                      fill="url(#purple)"/>
+
+                <path d="M40 31 Q55 18 105 20"
+                      fill="none" stroke="#ffffff"
+                      stroke-opacity=".65" stroke-width="5"
+                      stroke-linecap="round"/>
+
+                <text x="96" y="80" text-anchor="middle"
+                      font-size="48" font-weight="900"
+                      fill="#ffffff">ХА!</text>
+
+            </g>
+
+            <g transform="rotate(13 163 145)"
+               filter="url(#object-shadow)">
+
+                <path d="M113 101 Q113 84 135 84 H201
+                         Q224 84 224 106 V153
+                         Q224 175 202 175 H183
+                         L166 198 L158 175 H135
+                         Q113 175 113 153 Z"
+                      fill="url(#orange)"/>
+
+                <text x="169" y="148" text-anchor="middle"
+                      font-size="45" font-weight="900"
+                      fill="#ffffff">?!</text>
+
+            </g>
+
+        </symbol>
+
+        <!-- Карточки -->
+
+        <symbol id="art-cards" viewBox="0 0 240 220">
+
+            <g transform="rotate(-15 82 100)"
+               filter="url(#object-shadow)">
+
+                <rect x="30" y="22" width="110" height="155" rx="21"
+                      fill="url(#orange)"/>
+
+                <rect x="35" y="27" width="100" height="145" rx="17"
+                      fill="none" stroke="#ffffff"
+                      stroke-opacity=".35" stroke-width="2"/>
+
+                <text x="85" y="126" text-anchor="middle"
+                      font-weight="900" font-size="85"
+                      fill="#ffffff">?</text>
+
+            </g>
+
+            <g transform="rotate(14 158 130)"
+               filter="url(#object-shadow)">
+
+                <rect x="107" y="49" width="110" height="155" rx="21"
+                      fill="url(#purple)"/>
+
+                <circle cx="162" cy="103" r="24"
+                        fill="#f3e7ff"/>
+
+                <path d="M124 169 Q124 131 162 131
+                         Q200 131 200 169 Z"
+                      fill="#f3e7ff"/>
+
+            </g>
+
+        </symbol>
+
+        <!-- Буквенные кубики -->
+
+        <symbol id="art-letters" viewBox="0 0 240 220">
+
+            <g transform="rotate(-14 65 100)"
+               filter="url(#object-shadow)">
+
+                <rect x="16" y="52" width="100" height="100" rx="23"
+                      fill="url(#purple)"/>
+
+                <text x="66" y="122" font-size="60"
+                      text-anchor="middle" font-weight="900"
+                      fill="#ffffff">А</text>
+
+            </g>
+
+            <g transform="rotate(12 170 67)"
+               filter="url(#object-shadow)">
+
+                <rect x="120" y="16" width="100" height="100" rx="23"
+                      fill="url(#orange)"/>
+
+                <text x="170" y="86" font-size="60"
+                      text-anchor="middle" font-weight="900"
+                      fill="#ffffff">Б</text>
+
+            </g>
+
+            <g transform="rotate(-9 156 165)"
+               filter="url(#object-shadow)">
+
+                <rect x="114" y="123" width="85" height="85" rx="20"
+                      fill="url(#metal)"/>
+
+                <text x="156" y="184" font-size="55"
+                      text-anchor="middle" font-weight="900"
+                      fill="#6038a0">?</text>
+
+            </g>
+
+        </symbol>
+
+        <!-- Плюс -->
+
+        <symbol id="art-plus" viewBox="0 0 100 100">
+
+            <g transform="rotate(-12 50 50)"
+               filter="url(#object-shadow)">
+
+                <rect x="10" y="10" width="80" height="80" rx="28"
+                      fill="url(#purple)"/>
+
+                <path d="M50 29 V71 M29 50 H71"
+                      stroke="#ffffff" stroke-width="12"
+                      stroke-linecap="round"/>
+
+            </g>
+
+        </symbol>
+
+        <!-- Код комнаты -->
+
+        <symbol id="art-code" viewBox="0 0 120 100">
+
+            <g transform="rotate(-12 60 50)"
+               filter="url(#object-shadow)">
+
+                <rect x="8" y="20" width="104" height="60" rx="15"
+                      fill="url(#orange)"/>
+
+                <rect x="15" y="27" width="90" height="46" rx="10"
+                      fill="none" stroke="#ffffff"
+                      stroke-opacity=".4"/>
+
+                <text x="60" y="59" font-size="27"
+                      font-weight="900" text-anchor="middle"
+                      fill="#ffffff">1234</text>
+
+            </g>
+
+        </symbol>
+
+    </svg>
+
+
+    <!-- Шапка сайта -->
+
+    <header class="header">
+
+        <div class="container header-inner">
+
+            <a href="./" class="logo">
+                СВОИ<span>.</span>
+            </a>
+
+            <nav class="navigation" aria-label="Главная навигация">
+
+                <a href="#games">Игры</a>
+
+                <a href="#how-to-play">Как это работает</a>
+
+                <a href="#bot">С ботом</a>
+
+            </nav>
+
+            <button class="btn btn-orange" type="button" disabled>
+                Создать игру
+                <span aria-hidden="true">↗</span>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- Главный экран -->
+
+        <section class="hero container">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    ТВОЯ КОМПАНИЯ. ТВОИ ПРАВИЛА.
+                </span>
+
+                <h1>
+                    СВОИ<span class="orange-text">.</span>
+                </h1>
+
+                <h2>
+                    Игры для тех,<br>
+                    кому уже<br>
+                    <span class="gradient-text">можно всё.</span>
+                </h2>
+
+                <p class="hero-description">
+                    Собирай друзей, дописывай шутки,
+                    голосуй и выясняй, кто здесь
+                    на самом деле самый смешной.
+                </p>
+
+                <div class="hero-actions">
+
+                    <button class="btn btn-orange"
+                            type="button" disabled>
+                        Создать игру
+                        <span aria-hidden="true">↗</span>
+                    </button>
+
+                    <a href="#bot" class="btn btn-outline">
+                        Попробовать с ботом
+                    </a>
+
+                </div>
+
+                <p class="hero-note">
+                    Без регистрации. Без подписок. Только свои.
+                </p>
+
+            </div>
+
+
+            <!-- Главная иллюстрация -->
+
+            <div class="hero-visual" aria-hidden="true">
+
+                <div class="hero-glow"></div>
+
+                <svg class="hero-art" viewBox="0 0 600 500">
+
+                    <ellipse cx="315" cy="405"
+                             rx="200" ry="25"
+                             fill="#000000" opacity=".35"/>
+
+                    <ellipse cx="320" cy="315"
+                             rx="225" ry="102"
+                             transform="rotate(-23 320 315)"
+                             fill="none" stroke="url(#purple)"
+                             stroke-width="45"/>
+
+                    <g class="floating-object">
+
+                        <use href="#art-cards"
+                             x="325" y="32"
+                             width="205" height="205"/>
+
+                        <use href="#art-chat"
+                             x="40" y="25"
+                             width="220" height="220"/>
+
+                    </g>
+
+                    <use href="#art-robot"
+                         x="128" y="105"
+                         width="340" height="340"/>
+
+                    <path d="M114 353 C170 440 400 391 517 257"
+                          fill="none"
+                          stroke="url(#purple)"
+                          stroke-width="44"
+                          stroke-linecap="round"/>
+
+                    <g transform="rotate(-20 460 365)"
+                       filter="url(#object-shadow)">
+
+                        <circle cx="460" cy="365" r="52"
+                                fill="url(#orange)"/>
+
+                        <circle cx="460" cy="365" r="41"
+                                fill="none" stroke="#ffd19e"
+                                stroke-width="4"/>
+
+                        <path d="M467 332 L442 367 H460
+                                 L452 399 L483 357 H464 Z"
+                              fill="#fff0bd"/>
+
+                    </g>
+
+                    <circle cx="76" cy="280" r="24"
+                            fill="url(#purple)"/>
+
+                    <circle cx="536" cy="370" r="17"
+                            fill="url(#orange)"/>
+
+                </svg>
+
+            </div>
+
+        </section>
+
+
+        <!-- Быстрые действия -->
+
+        <section class="container quick-actions"
+                 aria-label="Быстрые действия">
+
+            <button class="quick-card" type="button" disabled>
+
+                <svg class="quick-icon" aria-hidden="true">
+                    <use href="#art-plus"/>
+                </svg>
+
+                <div class="quick-text">
+                    <h3>Создать комнату</h3>
+                    <p>Начни новую игру и пригласи друзей.</p>
+                </div>
+
+                <span class="circle-arrow" aria-hidden="true">↗</span>
+
+            </button>
+
+
+            <button class="quick-card" type="button" disabled>
+
+                <svg class="quick-icon" aria-hidden="true">
+                    <use href="#art-code"/>
+                </svg>
+
+                <div class="quick-text">
+                    <h3>Ввести код</h3>
+                    <p>Подключись к комнате друзей.</p>
+                </div>
+
+                <span class="circle-arrow" aria-hidden="true">↗</span>
+
+            </button>
+
+
+            <a class="quick-card" href="#bot">
+
+                <svg class="quick-icon" aria-hidden="true">
+                    <use href="#art-robot"/>
+                </svg>
+
+                <div class="quick-text">
+                    <h3>С ботом</h3>
+                    <p>Если друзья сейчас не онлайн.</p>
+                </div>
+
+                <span class="circle-arrow" aria-hidden="true">↗</span>
+
+            </a>
+
+        </section>
+
+
+        <!-- Каталог игр -->
+
+        <section id="games" class="games-section container">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">КАТАЛОГ ИГР</span>
+                    <h2>Во что играем?</h2>
+                </div>
+
+                <span class="section-count">04 игры</span>
+
+            </div>
+
+
+            <div class="games-grid">
+
+                <!-- ДОШУТИ -->
+
+                <article class="game-card game-purple">
+
+                    <div class="game-cover">
+
+                        <span class="game-status">
+                            В разработке
+                        </span>
+
+                        <svg class="game-art" aria-hidden="true">
+                            <use href="#art-chat"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="game-content">
+
+                        <div class="game-meta">
+                            <span>3–8 игроков</span>
+                            <span>15–25 мин</span>
+                        </div>
+
+                        <h3>Дошути</h3>
+
+                        <p>
+                            Твоё чувство юмора
+                            против остальных.
+                        </p>
+
+                        <button class="btn btn-purple btn-full"
+                                type="button" disabled>
+                            Играть
+                            <span aria-hidden="true">↗</span>
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- КТО ИЗ НАС -->
+
+                <article class="game-card game-orange">
+
+                    <div class="game-cover">
+
+                        <svg class="game-art" aria-hidden="true">
+                            <use href="#art-cards"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="game-content">
+
+                        <div class="game-meta">
+                            <span>3–10 игроков</span>
+                            <span>Компания</span>
+                        </div>
+
+                        <h3>Кто из нас?</h3>
+
+                        <p>
+                            Узнай, что друзья на самом деле
+                            о тебе думают.
+                        </p>
+
+                        <button class="btn btn-muted btn-full"
+                                type="button" disabled>
+                            Скоро
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- БЕЗ СЛОВ -->
+
+                <article class="game-card game-blue">
+
+                    <div class="game-cover">
+
+                        <svg class="game-art" aria-hidden="true">
+                            <use href="#art-letters"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="game-content">
+
+                        <div class="game-meta">
+                            <span>2–8 игроков</span>
+                            <span>Слова</span>
+                        </div>
+
+                        <h3>Без слов</h3>
+
+                        <p>
+                            Объясняй. Угадывай.
+                            Не паникуй.
+                        </p>
+
+                        <button class="btn btn-muted btn-full"
+                                type="button" disabled>
+                            Скоро
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ИГРА С БОТОМ -->
+
+                <article class="game-card game-violet" id="bot">
+
+                    <div class="game-cover">
+
+                        <svg class="game-art" aria-hidden="true">
+                            <use href="#art-robot"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="game-content">
+
+                        <div class="game-meta">
+                            <span>1 игрок</span>
+                            <span>Тренировка</span>
+                        </div>
+
+                        <h3>Я и бот</h3>
+
+                        <p>
+                            Когда друзья заняты,
+                            а играть всё ещё хочется.
+                        </p>
+
+                        <button class="btn btn-purple btn-full"
+                                type="button" disabled>
+                            Попробовать
+                            <span aria-hidden="true">↗</span>
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Как это работает -->
+
+        <section id="how-to-play"
+                 class="how-section container">
+
+            <div class="how-heading">
+
+                <span class="eyebrow">ВСЁ ПРОСТО</span>
+
+                <h2>
+                    Очень сложно.<br>
+                    <span class="gradient-text">
+                        Шутка.
+                    </span>
+                </h2>
+
+                <p>Три шага — и вы уже играете.</p>
+
+            </div>
+
+
+            <div class="steps-grid">
+
+                <article class="step">
+
+                    <span class="step-number">01</span>
+
+                    <h3>Создай комнату</h3>
+
+                    <p>
+                        Получи код комнаты
+                        и отправь его друзьям.
+                    </p>
+
+                </article>
+
+                <article class="step">
+
+                    <span class="step-number">02</span>
+
+                    <h3>Придумай ответ</h3>
+
+                    <p>
+                        Получи задание и придумай
+                        самое смешное продолжение.
+                    </p>
+
+                </article>
+
+                <article class="step">
+
+                    <span class="step-number">03</span>
+
+                    <h3>Голосуй</h3>
+
+                    <p>
+                        Выбирай лучшие ответы
+                        и зарабатывай очки.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Финальный баннер -->
+
+        <section class="container">
+
+            <div class="final-banner">
+
+                <div class="final-content">
+
+                    <span class="eyebrow">ПОРА НАЧИНАТЬ</span>
+
+                    <h2>Ну что,<br>собираем своих?</h2>
+
+                    <p>
+                        Одна ссылка, одна комната
+                        и много сомнительного юмора.
+                    </p>
+
+                    <button class="btn btn-orange"
+                            type="button" disabled>
+                        Создать игру
+                        <span aria-hidden="true">↗</span>
+                    </button>
+
+                </div>
+
+                <div class="final-art" aria-hidden="true">
+
+                    <div class="final-ring"></div>
+                    <div class="final-sphere"></div>
+
+                    <svg>
+                        <use href="#art-chat"/>
+                    </svg>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Подвал -->
+
+    <footer class="footer">
+
+        <div class="container footer-inner">
+
+            <a href="./" class="logo">
+                СВОИ<span>.</span>
+            </a>
+
+            <p>Сделано для своих. Не для скучных.</p>
+
+            <span class="version">v.0.1</span>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
