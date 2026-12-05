@@ -12,6 +12,7 @@ import {
 import {
     ref,
     set,
+    get,
     onValue,
     serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
